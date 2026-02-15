@@ -1,0 +1,785 @@
+/* ========================================
+   RESET E VARIÁVEIS
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --preto: #0a0a0a;
+    --vermelho: #dc2626;
+    --vermelho-hover: #b91c1c;
+    --branco: #ffffff;
+    --cinza-claro: #f5f5f5;
+    --cinza-medio: #a1a1a1;
+    --cinza-escuro: #1a1a1a;
+    --font-primary: 'Poppins', sans-serif;
+    --font-secondary: 'Rajdhani', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--preto);
+    color: var(--branco);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(10, 10, 10, 0.8), rgba(220, 38, 38, 0.3)),
+                url('https://images.unsplash.com/photo-1555597408-26bc8e548a46?w=1920&h=1080&fit=crop') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 10, 0.5);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+    max-width: 900px;
+}
+
+.hero-title {
+    font-family: var(--font-secondary);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    letter-spacing: 8px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(220, 38, 38, 0.5);
+}
+
+.hero-subtitle {
+    font-family: var(--font-secondary);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    color: var(--vermelho);
+}
+
+.hero-description {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    margin-bottom: 40px;
+    color: var(--cinza-claro);
+    font-weight: 300;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 18px 50px;
+    background: var(--vermelho);
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.cta-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.cta-button:hover {
+    background: var(--vermelho-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(220, 38, 38, 0.5);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    animation: bounce 2s infinite;
+}
+
+.scroll-indicator i {
+    font-size: 2rem;
+    color: var(--vermelho);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+/* ========================================
+   ANIMAÇÕES DE ENTRADA
+   ======================================== */
+.fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.fade-in-up-delay-1 {
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.3s forwards;
+}
+
+.fade-in-up-delay-2 {
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.6s forwards;
+}
+
+.fade-in-up-delay-3 {
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.9s forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   SECTION TITLES
+   ======================================== */
+.section-title {
+    font-family: var(--font-secondary);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    color: var(--branco);
+}
+
+.title-underline {
+    width: 80px;
+    height: 4px;
+    background: var(--vermelho);
+    margin-bottom: 40px;
+}
+
+.title-underline.center {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ========================================
+   SOBRE SECTION
+   ======================================== */
+.sobre-section {
+    padding: 100px 0;
+    background: var(--cinza-escuro);
+}
+
+.sobre-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.sobre-description {
+    font-size: 1.1rem;
+    color: var(--cinza-claro);
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.image-wrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.image-wrapper:hover img {
+    transform: scale(1.05);
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(220, 38, 38, 0.3), transparent);
+    pointer-events: none;
+}
+
+/* ========================================
+   TÉCNICAS SECTION
+   ======================================== */
+.tecnicas-section {
+    padding: 100px 0;
+    background: var(--preto);
+    text-align: center;
+}
+
+.tecnicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.tecnica-card {
+    background: var(--cinza-escuro);
+    padding: 40px 30px;
+    border-radius: 15px;
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.tecnica-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--vermelho);
+    box-shadow: 0 20px 40px rgba(220, 38, 38, 0.3);
+}
+
+.card-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: var(--vermelho);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+.tecnica-card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 10px 30px rgba(220, 38, 38, 0.5);
+}
+
+.card-icon i {
+    font-size: 2rem;
+    color: var(--branco);
+}
+
+.tecnica-card h3 {
+    font-family: var(--font-secondary);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--branco);
+    letter-spacing: 1px;
+}
+
+.tecnica-card p {
+    color: var(--cinza-medio);
+    line-height: 1.6;
+}
+
+/* ========================================
+   VÍDEO SECTION
+   ======================================== */
+.video-section {
+    padding: 100px 0;
+    background: var(--cinza-escuro);
+    text-align: center;
+}
+
+.video-container {
+    max-width: 900px;
+    margin: 60px auto 0;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ========================================
+   PREÇOS SECTION
+   ======================================== */
+.precos-section {
+    padding: 100px 0;
+    background: var(--preto);
+    text-align: center;
+}
+
+.preco-card {
+    max-width: 400px;
+    margin: 60px auto 0;
+    background: linear-gradient(135deg, var(--cinza-escuro), var(--preto));
+    padding: 50px 40px;
+    border-radius: 20px;
+    border: 3px solid var(--vermelho);
+    box-shadow: 0 30px 80px rgba(220, 38, 38, 0.3);
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.preco-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 40px 100px rgba(220, 38, 38, 0.5);
+}
+
+.preco-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--vermelho);
+    color: var(--branco);
+    padding: 8px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.preco-valor {
+    margin: 30px 0 40px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5px;
+}
+
+.cifrao {
+    font-size: 2rem;
+    color: var(--vermelho);
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.numero {
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--branco);
+    line-height: 1;
+}
+
+.periodo {
+    font-size: 1.2rem;
+    color: var(--cinza-medio);
+    align-self: flex-end;
+    margin-bottom: 15px;
+}
+
+.preco-beneficios {
+    list-style: none;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.preco-beneficios li {
+    padding: 12px 0;
+    font-size: 1.1rem;
+    color: var(--cinza-claro);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.preco-beneficios i {
+    color: var(--vermelho);
+    font-size: 1.2rem;
+}
+
+.preco-button {
+    display: inline-block;
+    width: 100%;
+    padding: 18px;
+    background: var(--vermelho);
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+}
+
+.preco-button:hover {
+    background: var(--vermelho-hover);
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(220, 38, 38, 0.5);
+}
+
+/* ========================================
+   HORÁRIOS SECTION
+   ======================================== */
+.horarios-section {
+    padding: 100px 0;
+    background: var(--cinza-escuro);
+    text-align: center;
+}
+
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.horario-item {
+    background: var(--preto);
+    padding: 50px 30px;
+    border-radius: 15px;
+    border: 2px solid transparent;
+    transition: all 0.4s ease;
+}
+
+.horario-item:hover {
+    border-color: var(--vermelho);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(220, 38, 38, 0.3);
+}
+
+.horario-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 25px;
+    background: var(--vermelho);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+.horario-item:hover .horario-icon {
+    transform: rotate(360deg);
+}
+
+.horario-icon i {
+    font-size: 2rem;
+    color: var(--branco);
+}
+
+.horario-item h3 {
+    font-family: var(--font-secondary);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--branco);
+    letter-spacing: 1px;
+}
+
+.horario-time {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--vermelho);
+    letter-spacing: 2px;
+}
+
+/* ========================================
+   FOOTER SECTION
+   ======================================== */
+.footer-section {
+    background: var(--preto);
+    padding: 80px 0 30px;
+    text-align: center;
+    border-top: 2px solid var(--vermelho);
+}
+
+.footer-title {
+    font-family: var(--font-secondary);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.footer-subtitle {
+    font-size: 1.2rem;
+    color: var(--cinza-medio);
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.footer-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 40px;
+    background: #25D366;
+    color: var(--branco);
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-bottom: 30px;
+}
+
+.footer-whatsapp:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+}
+
+.footer-whatsapp i {
+    font-size: 1.5rem;
+}
+
+.footer-social {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--cinza-escuro);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--branco);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.social-icon:hover {
+    background: var(--vermelho);
+    border-color: var(--vermelho);
+    transform: translateY(-5px);
+}
+
+.footer-bottom {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid var(--cinza-escuro);
+    color: var(--cinza-medio);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   SCROLL REVEAL ANIMATIONS
+   ======================================== */
+.scroll-reveal,
+.scroll-reveal-right,
+.scroll-reveal-bottom,
+.scroll-reveal-bottom-delay-1,
+.scroll-reveal-bottom-delay-2,
+.scroll-reveal-bottom-delay-3,
+.scroll-reveal-bottom-delay-4 {
+    opacity: 0;
+    transition: all 0.8s ease;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.scroll-reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.scroll-reveal-bottom.active,
+.scroll-reveal-bottom-delay-1.active,
+.scroll-reveal-bottom-delay-2.active,
+.scroll-reveal-bottom-delay-3.active,
+.scroll-reveal-bottom-delay-4.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        letter-spacing: 4px;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .cta-button {
+        padding: 16px 40px;
+        font-size: 1rem;
+    }
+
+    .sobre-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .sobre-text {
+        order: 2;
+    }
+
+    .sobre-image {
+        order: 1;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .tecnicas-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .tecnica-card {
+        padding: 35px 25px;
+    }
+
+    .horarios-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .preco-card {
+        padding: 40px 30px;
+    }
+
+    .numero {
+        font-size: 4rem;
+    }
+
+    .footer-title {
+        font-size: 1.5rem;
+    }
+
+    .footer-subtitle {
+        font-size: 1rem;
+    }
+
+    /* Ajustes para garantir boa visualização mobile */
+    .sobre-section,
+    .tecnicas-section,
+    .video-section,
+    .precos-section,
+    .horarios-section {
+        padding: 60px 0;
+    }
+
+    .video-container {
+        margin: 40px auto 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .cta-button {
+        padding: 14px 30px;
+        font-size: 0.9rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .card-icon,
+    .horario-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .card-icon i,
+    .horario-icon i {
+        font-size: 1.8rem;
+    }
+
+    .preco-card {
+        padding: 35px 25px;
+    }
+
+    .numero {
+        font-size: 3.5rem;
+    }
+}
